@@ -499,3 +499,8 @@ exports.paypalWebhook = onRequest(
     }
   }
 )
+
+/* ───────────── Motor económico (juego ↔ app) ───────────── */
+const economia = require('./economia')
+exports.economiaSincronizar = economia.economiaSincronizar
+exports.economiaSaldo = economia.economiaSaldo

@@ -9,6 +9,7 @@ import {
 } from 'firebase/auth'
 import { useAuthState } from 'react-firebase-hooks/auth'
 import { collection, deleteDoc, doc, getDocs } from 'firebase/firestore'
+import { borrarAvance } from '../lib/avanceJuego'
 import { Capacitor } from '@capacitor/core'
 import { auth, db } from '../firebase'
 import { usePremium } from '../contexts/PremiumContext'
@@ -81,6 +82,7 @@ export default function Perfil() {
   const borrarDatosFirestore = async (uid) => {
     const readings = await getDocs(collection(db, 'users', uid, 'readings'))
     await Promise.all(readings.docs.map((item) => deleteDoc(item.ref)))
+    await borrarAvance(uid)
     await deleteDoc(doc(db, 'users', uid))
   }
 
